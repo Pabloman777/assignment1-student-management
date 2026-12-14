@@ -1,3 +1,5 @@
+import java.util.Locale;
+
 /**
  * Driver program for the Student Management System.
  * Part 1: creates students, updates them, and enrolls them in a course.
@@ -75,7 +77,7 @@ public class Main {
         System.out.print(course);
         System.out.println();
         System.out.println("Highest-credit student: " + course.highestCreditStudent());
-        System.out.printf("Course average GPA: %.2f%n", course.courseAverageGPA());
+        System.out.printf(Locale.US, "Course average GPA: %.2f%n", course.courseAverageGPA());
 
         printHeader("PART 2: Student array processing (" + students.length + " students)");
         System.out.println("Top GPA student:   " + getTopStudent(students));

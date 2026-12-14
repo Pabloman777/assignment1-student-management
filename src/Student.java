@@ -1,8 +1,10 @@
+import java.util.Locale;
+
 /**
  * Represents a university student with basic academic information.
  * All fields are private; state changes go through validated setters.
  */
-public class Student {
+public final class Student {
 
     public static final double MIN_GPA = 0.0;
     public static final double MAX_GPA = 4.0;
@@ -104,7 +106,7 @@ public class Student {
 
     @Override
     public String toString() {
-        return String.format("Student[id=%s, name=%s, major=%s, gpa=%.2f, credits=%d, honors=%s]",
+        return String.format(Locale.US, "Student[id=%s, name=%s, major=%s, gpa=%.2f, credits=%d, honors=%s]",
                 id, name, major, gpa, credits, isHonors() ? "yes" : "no");
     }
 

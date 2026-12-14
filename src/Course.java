@@ -1,3 +1,5 @@
+import java.util.Locale;
+
 /**
  * Represents a course that holds a fixed-size array of enrolled students.
  * Composition: a Course "has" Student objects stored in its private array.
@@ -101,7 +103,7 @@ public class Course {
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
-        sb.append(String.format("Course: %s | Instructor: %s | Enrolled: %d/%d | Average GPA: %.2f%n",
+        sb.append(String.format(Locale.US, "Course: %s | Instructor: %s | Enrolled: %d/%d | Average GPA: %.2f%n",
                 courseName, instructor, getEnrolledCount(), students.length, courseAverageGPA()));
         for (int i = 0; i < students.length; i++) {
             sb.append(String.format("  [%d] %s%n", i, students[i] == null ? "(empty)" : students[i]));
