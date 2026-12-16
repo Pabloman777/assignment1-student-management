@@ -191,6 +191,10 @@ java -cp out Main
 
 ![Top GPA student, honors count and total credits](docs/screenshots/03-array-processing.png)
 
+**Full program run (real terminal capture)**
+
+![Full program output](docs/screenshots/04-full-run.png)
+
 **Checking the results by hand:**
 
 - Course average GPA = (3.80 + 3.20 + 3.95 + 2.75 + 3.50) / 5 = 17.20 / 5 = **3.44**
@@ -203,9 +207,9 @@ java -cp out Main
 
 ## E. Reflection
 
-This assignment showed me how much encapsulation does in practice. At first, getters and setters felt like extra typing around plain fields, but once every change to a `Student` went through a setter, there was exactly one place to check that a GPA stays between 0.0 and 4.0 or that credits never go negative. `updateGPA` simply calls `setGpa`, so the rule is written once and applies everywhere. Building `Course` around a private `Student[]` array also made composition concrete for me: the course owns its array and decides how students get in, and it reads student data only through public methods. I also practised the basic tools of the language, such as loops over arrays of objects, running totals, max searches and `String.format` for readable output.
+In this assignment I learned how to build a program from small classes that work together. The most useful idea for me was encapsulation. At first, getters and setters looked like extra work, but then I saw why they matter: because every change goes through a setter, the program can check the data in one place. For example, a GPA can never be above 4.0 and credits can never be negative. I also learned how a Course can hold an array of Student objects, and how to use loops to find the average GPA, the student with the most credits, and the top student.
 
-The main challenges were the edge cases of a fixed-size array. A course can have empty seats, so every loop has to skip `null` entries, and the average must not divide by zero when nobody is enrolled. I also had to decide what `addStudent` should do with a bad index or a seat that is already taken. I chose to throw exceptions with clear messages instead of failing silently, and `Main` catches them to show that invalid input is rejected. Overall, OOP made the program easier to reason about: each class is responsible for its own data, the rules sit next to that data, and the driver code reads almost like a description of what happens. If the GPA rules or the storage inside `Course` change later, the code that uses these classes does not need to change.
+The hardest part was handling empty seats in the course array. If a seat is empty, the program crashes when it tries to use it, so every loop has to skip empty seats, and the average must not divide by zero. I also had to decide what to do when someone uses a wrong index or a seat that is already taken. I chose to show a clear error message instead of failing quietly. In the end I think OOP makes a program easier to understand: each class takes care of its own data, the rules are written next to that data, and if I change something inside one class, the rest of the program still works.
 
 ---
 
